@@ -50,6 +50,14 @@ if (!message.includes("they'd say 'exactly'")) {
 if (message.indexOf("summarize") > message.indexOf("go eat")) {
   throw new Error("homework before dinner, or the ruling collapses");
 }
+// One message, no stage directions: brackets or a second sentence
+// would let the thread argue about the format instead of stopping.
+if (/[[\]()]/.test(message)) {
+  throw new Error("no brackets: the ruling is the whole message");
+}
+if ((message.match(/\./g) ?? []).length !== 1) {
+  throw new Error("exactly one sentence, or it invites a reply");
+}
 
 const destination = "/output/entry.txt";
 mkdirSync(dirname(destination), { recursive: true });
